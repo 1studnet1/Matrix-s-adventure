@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Silkscreen", monospace;
+  --font-sans: "Pixelify Sans", monospace;
+  --font-mono: "Pixelify Sans", monospace;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    background-color: #14161F;
+    color: #F3EAD8;
+    font-family: var(--font-sans);
+    touch-action: manipulation;
+  }
+
+  code, pre, kbd {
+    font-family: var(--font-sans);
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-border {
+  box-shadow:
+    0 -2px 0 0 #3A415C,
+    0 2px 0 0 #3A415C,
+    -2px 0 0 0 #3A415C,
+    2px 0 0 0 #3A415C;
+}
+
+.pixel-border-gold {
+  box-shadow:
+    0 -2px 0 0 #F59E0B,
+    0 2px 0 0 #F59E0B,
+    -2px 0 0 0 #F59E0B,
+    2px 0 0 0 #F59E0B;
+}
+
+.pixel-border-cyan {
+  box-shadow:
+    0 -2px 0 0 #38BDF8,
+    0 2px 0 0 #38BDF8,
+    -2px 0 0 0 #38BDF8,
+    2px 0 0 0 #38BDF8;
+}
+
+.pixel-brick-bg {
+  background-color: #14161F;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8' shape-rendering='crispEdges'%3E%3Crect width='16' height='8' fill='%2314161F'/%3E%3Crect x='0' y='0' width='7' height='3' fill='%23191D2A'/%3E%3Crect x='8' y='0' width='7' height='3' fill='%231C202E'/%3E%3Crect x='1' y='1' width='5' height='1' fill='%23202536'/%3E%3Crect x='9' y='1' width='5' height='1' fill='%2322273A'/%3E%3Crect x='0' y='4' width='3' height='3' fill='%231C202E'/%3E%3Crect x='4' y='4' width='7' height='3' fill='%23191D2A'/%3E%3Crect x='12' y='4' width='4' height='3' fill='%231C202E'/%3E%3Crect x='5' y='5' width='5' height='1' fill='%23212638'/%3E%3C/svg%3E");
+  background-size: 96px 48px;
+  image-rendering: pixelated;
+}
+
+.pixel-panel {
+  background-color: #1C202E;
+  box-shadow:
+    0 -2px 0 0 #3A415C,
+    0 2px 0 0 #3A415C,
+    -2px 0 0 0 #3A415C,
+    2px 0 0 0 #3A415C,
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 -3px 0 0 rgba(10, 12, 18, 0.6),
+    0 6px 0 0 #0B0D14;
+}
+
+.pixel-panel-gold {
+  background-color: #1C202E;
+  box-shadow:
+    0 -2px 0 0 #F59E0B,
+    0 2px 0 0 #B45309,
+    -2px 0 0 0 #D97706,
+    2px 0 0 0 #D97706,
+    inset 0 2px 0 0 rgba(253, 224, 71, 0.12),
+    inset 0 -3px 0 0 rgba(10, 12, 18, 0.65),
+    0 6px 0 0 #0B0D14;
+}
+
+.pixel-panel-emerald {
+  background-color: #1C202E;
+  box-shadow:
+    0 -2px 0 0 #10B981,
+    0 2px 0 0 #047857,
+    -2px 0 0 0 #059669,
+    2px 0 0 0 #059669,
+    inset 0 2px 0 0 rgba(167, 243, 208, 0.1),
+    inset 0 -3px 0 0 rgba(10, 12, 18, 0.65),
+    0 6px 0 0 #0B0D14;
+}
+
+.pixel-input {
+  background-color: #10121A;
+  box-shadow:
+    0 -2px 0 0 #2E354D,
+    0 2px 0 0 #475569,
+    -2px 0 0 0 #2E354D,
+    2px 0 0 0 #2E354D,
+    inset 0 3px 0 0 #08090E;
+}
+
+.pixel-input:focus {
+  outline: none;
+  box-shadow:
+    0 -2px 0 0 #F59E0B,
+    0 2px 0 0 #F59E0B,
+    -2px 0 0 0 #F59E0B,
+    2px 0 0 0 #F59E0B,
+    inset 0 3px 0 0 #08090E;
+}
+
+.pixel-btn {
+  transition: transform 90ms steps(2, end), background-color 120ms ease;
+  box-shadow:
+    0 -2px 0 0 #475569,
+    0 2px 0 0 #1E2436,
+    -2px 0 0 0 #3A415C,
+    2px 0 0 0 #3A415C,
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 -3px 0 0 rgba(10, 12, 18, 0.7),
+    0 3px 0 0 #0B0D14;
+}
+
+.pixel-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 -2px 0 0 #475569,
+    0 2px 0 0 #1E2436,
+    -2px 0 0 0 #3A415C,
+    2px 0 0 0 #3A415C,
+    inset 0 2px 0 0 rgba(10, 12, 18, 0.5);
+}
+
+.pixel-btn-gold {
+  transition: transform 90ms steps(2, end), background-color 120ms ease;
+  box-shadow:
+    0 -2px 0 0 #FDE047,
+    0 2px 0 0 #92400E,
+    -2px 0 0 0 #D97706,
+    2px 0 0 0 #D97706,
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.28),
+    inset 0 -4px 0 0 #B45309,
+    0 4px 0 0 #0B0D14;
+}
+
+.pixel-btn-gold:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 -2px 0 0 #FDE047,
+    0 2px 0 0 #92400E,
+    -2px 0 0 0 #D97706,
+    2px 0 0 0 #D97706,
+    inset 0 -1px 0 0 #B45309;
+}
+
+.pixel-btn-emerald {
+  transition: transform 90ms steps(2, end), background-color 120ms ease;
+  box-shadow:
+    0 -2px 0 0 #6EE7B7,
+    0 2px 0 0 #065F46,
+    -2px 0 0 0 #059669,
+    2px 0 0 0 #059669,
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 -4px 0 0 #047857,
+    0 4px 0 0 #0B0D14;
+}
+
+.pixel-btn-emerald:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 -2px 0 0 #6EE7B7,
+    0 2px 0 0 #065F46,
+    -2px 0 0 0 #059669,
+    2px 0 0 0 #059669,
+    inset 0 -1px 0 0 #047857;
+}
+
+.pixel-num-tile {
+  background-color: #F3EAD8;
+  color: #14161F;
+  font-family: var(--font-pixel);
+  box-shadow:
+    0 -2px 0 0 #0F111A,
+    0 2px 0 0 #0F111A,
+    -2px 0 0 0 #0F111A,
+    2px 0 0 0 #0F111A,
+    inset 2px 2px 0 0 #FFFFFF,
+    inset -2px -2px 0 0 #C7B293,
+    0 3px 0 0 #0B0D14;
+}
+
+.pixel-num-input {
+  background-color: #F3EAD8;
+  color: #14161F;
+  font-family: var(--font-pixel);
+  box-shadow:
+    0 -2px 0 0 #3A415C,
+    0 2px 0 0 #3A415C,
+    -2px 0 0 0 #3A415C,
+    2px 0 0 0 #3A415C,
+    inset 0 3px 0 0 #D8C7AE,
+    inset -2px -2px 0 0 #FFFDF8;
+}
+
+.pixel-num-input:focus {
+  outline: none;
+  box-shadow:
+    0 -2px 0 0 #F59E0B,
+    0 2px 0 0 #F59E0B,
+    -2px 0 0 0 #F59E0B,
+    2px 0 0 0 #F59E0B,
+    inset 0 3px 0 0 #D8C7AE,
+    0 3px 0 0 #0B0D14;
+}
+
+.pixel-num-dark {
+  background-color: #10121A;
+  font-family: var(--font-pixel);
+  box-shadow:
+    0 -2px 0 0 #3A415C,
+    0 2px 0 0 #3A415C,
+    -2px 0 0 0 #3A415C,
+    2px 0 0 0 #3A415C,
+    inset 0 2px 0 0 #08090E,
+    inset 0 -2px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+@keyframes pixelIdle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes hitFlash {
+  0%, 100% { filter: brightness(1); transform: translateX(0); }
+  25% { filter: brightness(2.5) saturate(0.1); transform: translateX(-5px); }
+  65% { filter: brightness(1.8); transform: translateX(5px); }
+}
+
+@keyframes shakeMicro {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes projectileThrow {
+  0% { transform: translate(0, 92px) scale(0.9); opacity: 1; }
+  60% { transform: translate(0, -18px) scale(1.25); opacity: 1; }
+  100% { transform: translate(0, -84px) scale(1.4); opacity: 0; }
+}
+
+@keyframes floatDamage {
+  0% { transform: translateY(0) scale(0.9); opacity: 1; }
+  30% { transform: translateY(-18px) scale(1.15); opacity: 1; }
+  100% { transform: translateY(-44px) scale(1); opacity: 0; }
+}
+
+@keyframes walkMarch {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  25% { transform: translateX(14px) translateY(-6px); }
+  50% { transform: translateX(28px) translateY(0px); }
+  75% { transform: translateX(42px) translateY(-6px); }
+}
+
+@keyframes monsterDissolve {
+  0% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  40% { opacity: 0.9; transform: scale(1.12); filter: brightness(2.5); }
+  100% { opacity: 0; transform: scale(0.4) translateY(12px); filter: brightness(3); }
+}
+
+@keyframes torchGlow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+
+@keyframes emberRise {
+  0% { transform: translateY(0px); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translateY(-90px); opacity: 0; }
+}
+
+.animate-pixel-idle {
+  animation: pixelIdle 1.4s steps(2, end) infinite;
+}
+
+.animate-hit-flash {
+  animation: hitFlash 280ms steps(4, end);
+}
+
+.animate-shake {
+  animation: shakeMicro 300ms steps(4, end);
+}
+
+.animate-projectile {
+  animation: projectileThrow 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-float-dmg {
+  animation: floatDamage 780ms ease-out forwards;
+}
+
+.animate-march {
+  animation: walkMarch 900ms steps(4, end);
+}
+
+.animate-dissolve {
+  animation: monsterDissolve 650ms steps(6, end) forwards;
+}
+
+.animate-torch {
+  animation: torchGlow 1.1s steps(3, end) infinite;
+}
+
+.animate-ember {
+  animation: emberRise 2.4s linear infinite;
+}
+
+@keyframes chestDrop {
+  0% { transform: translateY(-28px) scale(0.65); opacity: 0; }
+  65% { transform: translateY(3px) scale(1.08); opacity: 1; }
+  100% { transform: translateY(0px) scale(1); opacity: 1; }
+}
+
+@keyframes heroIdleBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.animate-hero-idle {
+  animation: heroIdleBob 1.15s steps(2, end) infinite;
+}
+
+@keyframes victoryCheer {
+  0%, 100% { transform: translateY(0px) scaleX(1) scaleY(1); }
+  14% { transform: translateY(2px) scaleX(1.07) scaleY(0.92); }
+  42% { transform: translateY(-24px) scaleX(0.95) scaleY(1.06); }
+  58% { transform: translateY(-20px) scaleX(0.98) scaleY(1.03); }
+  82% { transform: translateY(0px) scaleX(1.06) scaleY(0.94); }
+}
+
+@keyframes victoryConfetti {
+  0% { transform: translateY(-14px) scale(0.8); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(36px) scale(1.1); opacity: 0; }
+}
+
+@keyframes victoryGlow {
+  0%, 100% { transform: scale(0.95); opacity: 0.45; }
+  50% { transform: scale(1.15); opacity: 0.85; }
+}
+
+.animate-chest-drop {
+  animation: chestDrop 420ms steps(5, end) forwards;
+}
+
+.animate-victory-cheer {
+  animation: victoryCheer 680ms cubic-bezier(0.25, 0.85, 0.35, 1) infinite;
+}
+
+.animate-victory-confetti {
+  animation: victoryConfetti 1.5s steps(6, end) infinite;
+}
+
+.animate-victory-glow {
+  animation: victoryGlow 1.3s steps(4, end) infinite;
+}
+
+@keyframes batHover {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-bat-hover {
+  animation: batHover 0.9s steps(3, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-idle,
+  .animate-hero-idle,
+  .animate-bat-hover,
+  .animate-torch,
+  .animate-ember,
+  .animate-march,
+  .animate-projectile,
+  .animate-victory-cheer,
+  .animate-victory-confetti,
+  .animate-victory-glow {
+    animation: none !important;
+  }
+}
