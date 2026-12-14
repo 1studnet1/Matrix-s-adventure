@@ -1,0 +1,6 @@
+{
+  "name": "Dragon's Matrix Raid",
+  "description": "A retro pixel-art multiplayer dungeon race where teams decode Hill-cipher matrices by role to slay four monsters and claim the Dragon's Treasure.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
